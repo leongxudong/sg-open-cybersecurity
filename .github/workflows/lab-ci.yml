@@ -1,0 +1,112 @@
+name: SG Open Cybersecurity lab
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "catalog/**"
+      - "modules/**"
+      - ".github/workflows/lab-ci.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "catalog/**"
+      - "modules/**"
+      - ".github/workflows/lab-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: sgcyber-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validate_catalog.py
+      - run: python3 -m unittest discover -s tests -v
+
+  restic-recovery:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: unit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Live source acquisition and checksum
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sgcyber.py download --tool restic
+          python3 scripts/sgcyber.py verify
+      - name: Verify publisher key, install signed binary and restore synthetic files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' -o "$GNUPGHOME/key.asc" https://restic.net/gpg-key-alex.asc
+          gpg --batch --import "$GNUPGHOME/key.asc"
+          gpg --batch --list-keys CF8F18F2844575973F79D4E191A6868BD3F7A907 >/dev/null
+          python3 scripts/sgcyber.py install restic
+          binary="$(find .sgcyber/installed/restic -name restic -type f -print -quit)"
+          test -n "$binary"
+          python3 scripts/restic_smoke.py "$binary" --evidence .sgcyber/restic-evidence.json
+          echo '### Restic recovery: PASS' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Live source archive checksum, publisher-signed binary, repository check and byte-identical restore of two synthetic files.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish synthetic recovery evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: restic-recovery-evidence
+          path: .sgcyber/restic-evidence.json
+          if-no-files-found: error
+          retention-days: 30
+
+  wazuh-siem:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: unit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare dedicated disposable runner
+        run: |
+          docker version
+          docker compose version
+          df -h /
+          sudo sysctl -w vm.max_map_count=262144
+          python3 scripts/wazuh_lab.py prepare
+      - name: Start and check single-node SIEM
+        run: python3 scripts/wazuh_lab.py up
+      - name: Enroll isolated synthetic agent, index and detect test event
+        run: |
+          python3 scripts/wazuh_lab.py demo
+          echo '### Wazuh SIEM: PASS' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Central services healthy, internal test agent active, unique synthetic authentication event indexed and security finding observed.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish synthetic SIEM evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wazuh-siem-evidence
+          path: .sgcyber/wazuh-evidence.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Stop stack on disposable runner
+        if: always()
+        run: |
+          if test -f .sgcyber/wazuh-lab/prepared.json; then
+            python3 scripts/wazuh_lab.py status || true
+            python3 scripts/wazuh_lab.py down
+          fi

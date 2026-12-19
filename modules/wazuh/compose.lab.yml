@@ -1,0 +1,31 @@
+# Merge with the pinned upstream Wazuh single-node composition. Compose >= 2.24.4.
+# No host ports for manager or indexer; dashboard restricted to the host.
+services:
+  wazuh.manager:
+    container_name: !reset null
+    ports: !reset []
+  wazuh.indexer:
+    container_name: !reset null
+    ports: !reset []
+  wazuh.dashboard:
+    container_name: !reset null
+    ports: !override
+      - "127.0.0.1:8443:443"
+  wazuh.agent:
+    image: wazuh/wazuh-agent:5.0.0
+    profiles: ["demo"]
+    hostname: sgcyber-demo
+    environment:
+      WAZUH_ENROLLMENT_TOKEN: "${SGCYBER_ENROLLMENT_TOKEN:-}"
+      WAZUH_AGENT_NAME: sgcyber-demo
+    volumes:
+      - sgcyber-agent-etc:/var/ossec/etc
+      - ./sgcyber-events.log:/var/log/sgcyber-lab.log:ro
+    healthcheck:
+      test: ["CMD", "/var/ossec/bin/wazuh-control", "status"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+volumes:
+  sgcyber-agent-etc:

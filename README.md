@@ -31,6 +31,18 @@ A practical, open-source cybersecurity reference implementation for Singapore or
 | Backup and recovery | restic |
 | Awareness | Moodle + Gophish |
 
+## Run the first security lab
+
+**Wazuh SIEM (5.0.0) and restic backup/restore.** The project now includes an executable [Wazuh lab module](modules/wazuh/README.md) with localhost-only deployment, synthetic agent enrollment, indexed-event and finding assertions; and a restic recovery smoke test which verifies restored file hashes.
+
+```bash
+python3 scripts/wazuh_lab.py prepare
+python3 scripts/wazuh_lab.py up
+python3 scripts/wazuh_lab.py demo
+```
+
+Run on a dedicated Linux VM using the prerequisites in the module guide. See [CI results and synthetic artifacts](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml) for observed execution outcomes; tests must pass before the module can be described as lab-validated.
+
 ## Download the latest candidate versions
 
 With Python 3.10+ and Git installed:
@@ -43,11 +55,11 @@ python3 scripts/sgcyber.py download --all
 
 This attempts all 49 upstream **source archives**, selecting published stable releases where available, with numeric tag fallback explicitly marked for review. It does not install or execute them. Use `download --core`, `download --tool wazuh`, `update --all` or `verify` to select tools, check updates and validate local archives. The version manifest is stored in an ignored local workspace.
 
-[Deployment guide](docs/deployment.md): CLI commands, source rollback, signed restic binary staging, official Wazuh Docker preparation and planned core deployment. Full core installation is not yet available.
+[Deployment guide](docs/deployment.md): CLI commands, source rollback, signed restic binary staging, official Wazuh Docker preparation and planned core deployment. Full core installation is not yet available; deploy the individual Wazuh and restic modules first.
 
 ## Status
 
-Initial documentation, candidate catalogue and source acquisition CLI with offline tests. No third-party tool has been deployed, integrated or benchmarked by this repository yet; live upstream and publisher-signature tests remain outstanding. A tool mapping does **not** demonstrate that any requirement is satisfied. Free software licenses do not eliminate hardware, hosting, storage, service, maintenance, audit or staffing costs.
+Initial catalogue, source acquisition CLI, restic recovery test, and Wazuh SIEM lab module. CI runs unit tests plus real upstream acquisition, recovery and SIEM checks. Review the latest successful run and exact scope before making any lab-validation claim. Production deployment, cross-tool integration and certification assessment are not established. A tool mapping does **not** demonstrate that any requirement is satisfied. Free software licenses do not eliminate hardware, hosting, storage, service, maintenance, audit or staffing costs.
 
 The immediate next work is to build reproducible, version-pinned lab modules one by one and capture tests, configuration and operating evidence. Begin with [vulnerability management](playbooks/vulnerability-management.md) and [security monitoring](playbooks/security-monitoring.md). ISO/IEC 27001 and NIST crosswalks are later work.
 

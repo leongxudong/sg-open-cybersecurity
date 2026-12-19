@@ -1,0 +1,8 @@
+{
+  "version": "5.0.0",
+  "docker_repository": "https://github.com/wazuh/wazuh-docker.git",
+  "docker_commit": "c52c319e18519f680576519608d8de30558aaf7b",
+  "assistant_repository": "https://github.com/wazuh/wazuh-installation-assistant.git",
+  "assistant_commit": "d72f53365d0fccdbf246d286bee3fc6fd1847fb5",
+  "tag": "v5.0.0"
+}
