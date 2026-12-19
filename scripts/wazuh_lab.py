@@ -239,10 +239,15 @@ class Lab:
         self.ensure_agent()
         token = self.manager_token()
         wait_for(lambda: self.agent_active(token), 180, "agent active")
-        # Wait for the file collector to start before appending; no real login attempt occurs.
-        wait_for(lambda: self.exec("wazuh.agent", "sh", "-c",
-                 "grep -F '/var/log/sgcyber-lab.log' /var/ossec/logs/ossec.log | tail -n 1"),
-                 60, "synthetic log collector configured")
+        # Do not depend on optional debug messages in the agent logs. Verify the
+        # persistent configuration, readability of the mounted file and daemon status.
+        self.exec("wazuh.agent", "sh", "-c",
+                  "grep -qF '/var/log/sgcyber-lab.log' /var/ossec/etc/ossec.conf && "
+                  "test -r /var/log/sgcyber-lab.log")
+        wait_for(lambda: "wazuh-logcollector is running" in
+                 self.exec("wazuh.agent", "/var/ossec/bin/wazuh-control", "status").lower(),
+                 90, "log collector daemon running")
+        time.sleep(5)
         marker = "sgcyberlab" + secrets.token_hex(6)
         now = dt.datetime.now(dt.timezone.utc)
         day = f"{now.day:2}"
@@ -252,7 +257,18 @@ class Lab:
             stream.write(line + "\n")
         print("Synthetic authentication failure appended; waiting for indexing and detection.")
 
+        retry_at = time.monotonic() + 25
+        retried = False
+
         def find_event():
+            nonlocal retried
+            # A healthy daemon may initially seek to end-of-file during startup.
+            # Retry the same synthetic test once after 25s if it wasn't observed.
+            if not retried and time.monotonic() >= retry_at:
+                with (self.stack / "sgcyber-events.log").open("a") as stream:
+                    stream.write(line + "\n")
+                retried = True
+                print("Retried synthetic test line once.", flush=True)
             hits = self.index_search("wazuh-events-v5-system-activity",
                   {"size": 20, "query": {"match_phrase": {"user.name": marker}}})
             return find_marker(hits, marker, required=IP)

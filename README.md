@@ -33,6 +33,10 @@ A practical, open-source cybersecurity reference implementation for Singapore or
 
 ## Run the first security lab
 
+[![Lab CI](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml/badge.svg)](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml)
+
+See [observed validation evidence](docs/validation.md) for tested commits, outcomes and limitations.
+
 **Wazuh SIEM (5.0.0) and restic backup/restore.** The project now includes an executable [Wazuh lab module](modules/wazuh/README.md) with localhost-only deployment, synthetic agent enrollment, indexed-event and finding assertions; and a restic recovery smoke test which verifies restored file hashes.
 
 ```bash

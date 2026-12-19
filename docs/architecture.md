@@ -44,3 +44,5 @@ Lab sizing depends on event rates, retention, endpoint count, scanner workload a
 A module may progress from candidate to documented, lab-tested, integrated, then operationally validated. Certification requires independent scope-specific assessment; even a lab-tested module is not proof of production compliance.
 
 See the [deployment guide](deployment.md) for the version-aware source downloader, restic binary installer and Wazuh preparation command. Deployment and integration are still a module-by-module effort.
+
+The Wazuh lab and restic recovery smoke test are tracked by [validation evidence](validation.md); the lab is not a complete production platform.
