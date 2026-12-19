@@ -24,12 +24,29 @@ This page distinguishes live integration tests from tooling candidates. Passing 
 
 The next revision checks for an enabled authentication detector before event injection, requests the documented content synchronization when readiness is not established, checks the structured authentication fields, and requires the finding to refer to the exact source index and document ID with a rule ID. It publishes sanitized partial evidence even on failure. See [Wazuh detector synchronization troubleshooting](https://documentation.wazuh.com/current/wazuh-cti/troubleshooting.html) and [finding fields](https://documentation.wazuh.com/current/user-manual/reference/wazuh-common-schema/wcs-field-reference/findings-fields.html).
 
+## Fourth run — end-to-end SIEM passed
+
+[GitHub Actions run 50516869378](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50516869378) tested commit `93848caf39f46a836163731773b63765fbd08faf` on GitHub-hosted Ubuntu on 20 December 2026 (Singapore time). All three jobs succeeded.
+
+| Verification | Observed result |
+|---|---|
+| Catalogue validation and 30 unit tests | PASS |
+| restic publisher-signed installation, backup and byte-identical restore | PASS |
+| Wazuh manager, indexer, dashboard health and authenticated TLS | PASS |
+| Isolated agent enrollment and running log collector | PASS |
+| Standard `normalized-authentication` detector enabled | PASS |
+| Synthetic authentication failure parsed as `system-auth`, outcome `failure`, matching username and documentation-only source IP | PASS |
+| Actual Wazuh finding linked by `event.index` and `event.doc_id` to a synthetic source event, with a rule ID | PASS |
+| Sanitized evidence artifacts | PASS — both `wazuh-siem-evidence` and `restic-recovery-evidence` uploaded (30-day retention) |
+
+The authentication detector was already enabled in this run, so the conditional content synchronization fallback was not exercised live. The run establishes one scoped, reproducible synthetic authentication detection; it does not establish broader detection coverage or production operating effectiveness.
+
 ## Control relevance
 
 | Verified scope | Candidate CSA references | What remains unproven |
 |---|---|---|
 | Synthetic backup and recovery | CE A.8; CT B.10, B.22 | Backup coverage, isolation, schedules, retention, business recovery objectives, independent restore exercises |
 | Wazuh service health | CT B.16 | Health alone is not monitoring coverage, a response capability, evidence of sustained operation, or a rule detection test |
-| Wazuh event/finding test (not yet passed) | CT B.16; supports CE A.9 / CT B.21 workflow | Analyst response, incident escalation, real source onboarding, tuning, retention, ongoing monitoring |
+| Wazuh classified authentication event and ID-correlated finding (passed) | CT B.16; supports CE A.9 / CT B.21 workflow | Analyst response, incident escalation, real source onboarding, tuning, retention, ongoing monitoring |
 
 All catalogue control rows remain **mapped-only**. The purpose of these tests is to build reproducible evidence of particular technical capabilities, not mark controls as compliant. Next technical milestone: isolated vulnerability management with Greenbone and DefectDojo, from authorized test asset scan to tracked finding and verified remediation.

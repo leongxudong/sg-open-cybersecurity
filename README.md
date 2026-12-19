@@ -8,7 +8,7 @@ A practical, open-source cybersecurity reference implementation for Singapore or
 
 [![Lab CI](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml/badge.svg)](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml)
 
-See [observed validation evidence](docs/validation.md) for tested commits, outcomes and limitations.
+See [observed validation evidence](docs/validation.md) for tested commits, outcomes and limitations. [Latest verified integration run (20 December 2026, SGT)](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50516869378): all three jobs passed, including 30 unit tests, a publisher-signed restic backup and byte-identical restore, and an actual Wazuh synthetic authentication event linked to its matching security finding. Evidence artifacts are available from that run for 30 days.
 
 **Wazuh SIEM (5.0.0) and restic backup/restore.** The project now includes an executable [Wazuh lab module](modules/wazuh/README.md) with localhost-only deployment, synthetic agent enrollment, indexed-event and finding assertions; and a restic recovery smoke test which verifies restored file hashes.
 
