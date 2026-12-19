@@ -14,6 +14,10 @@ This page distinguishes live integration tests from tooling candidates. Passing 
 | Wazuh 5.0.0 preparation and service health | PASS | Pinned upstream source, generated credentials and certificates, single-node manager/indexer/dashboard healthy |
 | Wazuh agent-to-finding path | FAILED (first attempt) | Test agent enrolled and active; an overly strict collector-log readiness assertion timed out before event injection. Readiness check corrected; rerun required. |
 
+## Second run
+
+[GitHub Actions run 50514321885](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50514321885) tested commit `728ed2a3d11a54a81a71703da288a5b69d5cbe9e`. Unit checks and signed restic backup/restore passed a second time; Wazuh stack health, agent enrollment and log collector daemon readiness passed. The unique synthetic event was not found within the search timeout. No detection claim is made. The next revision checks authenticated indexer connectivity, verifies the injected line inside the agent, broadens search across normalized event streams and adds bounded retries and sanitized failure diagnostics.
+
 ## Control relevance
 
 | Verified scope | Candidate CSA references | What remains unproven |

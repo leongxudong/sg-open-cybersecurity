@@ -4,6 +4,22 @@ A practical, open-source cybersecurity reference implementation for Singapore or
 
 **Goal:** Show how a small security team can build, operate and evidence security capabilities with self-hosted, free and open-source software wherever feasible. This is an independent community project, not a CSA product or certification service.
 
+## Run the first security lab
+
+[![Lab CI](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml/badge.svg)](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml)
+
+See [observed validation evidence](docs/validation.md) for tested commits, outcomes and limitations.
+
+**Wazuh SIEM (5.0.0) and restic backup/restore.** The project now includes an executable [Wazuh lab module](modules/wazuh/README.md) with localhost-only deployment, synthetic agent enrollment, indexed-event and finding assertions; and a restic recovery smoke test which verifies restored file hashes.
+
+```bash
+python3 scripts/wazuh_lab.py prepare
+python3 scripts/wazuh_lab.py up
+python3 scripts/wazuh_lab.py demo
+```
+
+Run on a dedicated Linux VM using the prerequisites in the module guide. See [CI results and synthetic artifacts](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml) for observed execution outcomes; tests must pass before the module can be described as lab-validated.
+
 ## Start here
 
 | Framework / resource | What you will find |
@@ -30,22 +46,6 @@ A practical, open-source cybersecurity reference implementation for Singapore or
 | Incident management and automation | DFIR-IRIS + Shuffle |
 | Backup and recovery | restic |
 | Awareness | Moodle + Gophish |
-
-## Run the first security lab
-
-[![Lab CI](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml/badge.svg)](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml)
-
-See [observed validation evidence](docs/validation.md) for tested commits, outcomes and limitations.
-
-**Wazuh SIEM (5.0.0) and restic backup/restore.** The project now includes an executable [Wazuh lab module](modules/wazuh/README.md) with localhost-only deployment, synthetic agent enrollment, indexed-event and finding assertions; and a restic recovery smoke test which verifies restored file hashes.
-
-```bash
-python3 scripts/wazuh_lab.py prepare
-python3 scripts/wazuh_lab.py up
-python3 scripts/wazuh_lab.py demo
-```
-
-Run on a dedicated Linux VM using the prerequisites in the module guide. See [CI results and synthetic artifacts](https://github.com/leongxudong/sg-open-cybersecurity/actions/workflows/lab-ci.yml) for observed execution outcomes; tests must pass before the module can be described as lab-validated.
 
 ## Download the latest candidate versions
 

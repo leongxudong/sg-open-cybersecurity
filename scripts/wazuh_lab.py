@@ -33,7 +33,9 @@ def run(args, cwd=None, input_text=None, env=None, timeout=120, quiet=False):
         result = subprocess.run(args, cwd=cwd, input=input_text, text=True, env=env,
                                 capture_output=quiet, check=True, timeout=timeout)
     except subprocess.CalledProcessError as exc:
-        raise LabError(f"{args[0]} operation failed (exit {exc.returncode}); review lab status privately") from exc
+        curl_status = re.search(r"curl: \(\d+\) The requested URL returned error: (\d+)", exc.stderr or "")
+        suffix = f"; HTTP {curl_status.group(1)}" if curl_status else ""
+        raise LabError(f"{args[0]} operation failed (exit {exc.returncode}){suffix}; review lab status privately") from exc
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise LabError(f"{args[0]} operation could not complete") from exc
     return result.stdout.strip() if quiet else ""
@@ -202,17 +204,36 @@ class Lab:
         return any(x.get("name") == AGENT and x.get("status") == "active"
                    for x in data.get("data", {}).get("affected_items", []))
 
-    def index_search(self, index, query):
+    def index_request(self, path, query=None):
         password = self.credentials("indexer", "WAZUH_INDEXER_ADMIN_PASSWORD")
-        config = self.curl_config(user="admin:" + password, data=query, method="POST")
+        config = self.curl_config(user="admin:" + password, data=query,
+                                  method="POST" if query is not None else "GET")
         response = self.exec("wazuh.indexer", "curl", "-fsS", "--max-time", "20",
                              "--cacert", "/usr/share/wazuh-indexer/config/certs/root-ca.pem",
-                             "-K", "-", "https://wazuh.indexer:9200/" + index + "/_search",
+                             "-K", "-", "https://wazuh.indexer:9200/" + path,
                              input_text=config)
-        result = json.loads(response)
+        return json.loads(response)
+
+    def index_search(self, index, query):
+        result = self.index_request(index + "/_search?ignore_unavailable=true&allow_no_indices=true", query)
         require(not result.get("timed_out") and not result.get("_shards", {}).get("failed", 0),
                 "Indexer reported search timeout or failed shard")
         return result.get("hits", {}).get("hits", [])
+
+    def diagnose_event(self, marker):
+        # Diagnostics print only a source-presence flag and stream names, not logs.
+        try:
+            flag = self.exec("wazuh.manager", "sh", "-c",
+                 'if grep -R -qF -- "$1" /var/wazuh-manager/logs/standard-wazuh-events-v5 2>/dev/null; then echo yes; else echo no; fi',
+                 "sgcyber", marker)
+            print("Unique marker found in manager normalization logs:", flag, flush=True)
+        except LabError as exc:
+            print("Could not inspect manager normalization logs:", exc, flush=True)
+        try:
+            data = self.index_request("_data_stream/wazuh-events-v5-*")
+            print("Event streams:", [x.get("name") for x in data.get("data_streams", [])], flush=True)
+        except LabError as exc:
+            print("Could not list event streams:", exc, flush=True)
 
     def ensure_agent(self):
         # Always use the isolated internal Compose network and single-use token.
@@ -236,6 +257,9 @@ class Lab:
         self.prepared()
         self.validate_ports()
         self.health()
+        cluster = self.index_request("_cluster/health")
+        require(cluster.get("status") in {"green", "yellow"}, "Indexer cluster health not ready")
+        print("PASS: authenticated TLS indexer API", flush=True)
         self.ensure_agent()
         token = self.manager_token()
         wait_for(lambda: self.agent_active(token), 180, "agent active")
@@ -250,38 +274,49 @@ class Lab:
         time.sleep(5)
         marker = "sgcyberlab" + secrets.token_hex(6)
         now = dt.datetime.now(dt.timezone.utc)
-        day = f"{now.day:2}"
-        stamp = now.strftime("%b ") + day + now.strftime(" %H:%M:%S")
-        line = f"{stamp} sgcyber-demo sshd[2201]: Failed password for invalid user {marker} from {IP} port 50688 ssh2"
-        with (self.stack / "sgcyber-events.log").open("a") as stream:
-            stream.write(line + "\n")
-        print("Synthetic authentication failure appended; waiting for indexing and detection.")
+        def emit(attempt):
+            timestamp = dt.datetime.now(dt.timezone.utc)
+            stamp = timestamp.strftime("%b ") + f"{timestamp.day:2}" + timestamp.strftime(" %H:%M:%S")
+            line = f"{stamp} sgcyber-demo sshd[2201]: Failed password for invalid user {marker} from {IP} port {50688 + attempt} ssh2"
+            with (self.stack / "sgcyber-events.log").open("a") as stream:
+                stream.write(line + "\n")
+            self.exec("wazuh.agent", "grep", "-qF", marker, LOG)
+            print("PASS: synthetic test line visible inside agent container", flush=True)
 
-        retry_at = time.monotonic() + 25
-        retried = False
+        emit(0)
+        print("Waiting for indexing and detection.", flush=True)
+        next_retry = time.monotonic() + 30
+        attempt = 0
+        last_error = None
 
         def find_event():
-            nonlocal retried
-            # A healthy daemon may initially seek to end-of-file during startup.
-            # Retry the same synthetic test once after 25s if it wasn't observed.
-            if not retried and time.monotonic() >= retry_at:
-                with (self.stack / "sgcyber-events.log").open("a") as stream:
-                    stream.write(line + "\n")
-                retried = True
-                print("Retried synthetic test line once.", flush=True)
-            hits = self.index_search("wazuh-events-v5-system-activity",
-                  {"size": 20, "query": {"match_phrase": {"user.name": marker}}})
-            return find_marker(hits, marker, required=IP)
+            nonlocal next_retry, attempt, last_error
+            if attempt < 3 and time.monotonic() >= next_retry:
+                attempt += 1
+                emit(attempt)
+                next_retry = time.monotonic() + 30
+            # Search actual normalized documents rather than guessing a decoder field.
+            try:
+                hits = self.index_search("wazuh-events-v5-*",
+                    {"size": 500, "query": {"match_all": {}}, "sort": [{"@timestamp": {"order":"desc", "unmapped_type":"date"}}]})
+                return find_marker(hits, marker, required=IP)
+            except (LabError, ValueError) as exc:
+                if str(exc) != last_error:
+                    print("Indexer search diagnostic:", exc, flush=True)
+                    last_error = str(exc)
+                return None
 
         def find_finding():
-            # Dedicated synthetic lab only. Findings contain triggering event/rule data;
-            # seek this run's unique marker, not merely any finding.
             hits = self.index_search("wazuh-findings-v5-*",
-                  {"size": 100, "query": {"match_all": {}}, "sort": [{"@timestamp": {"order": "desc", "unmapped_type": "date"}}]})
+                  {"size": 500, "query": {"match_all": {}}, "sort": [{"@timestamp": {"order": "desc", "unmapped_type": "date"}}]})
             return find_marker(hits, marker)
 
-        event = wait_for(find_event, 240, "unique normalized authentication event")
-        finding = wait_for(find_finding, 300, "unique security finding")
+        try:
+            event = wait_for(find_event, 240, "unique normalized authentication event")
+            finding = wait_for(find_finding, 300, "unique security finding")
+        except LabError:
+            self.diagnose_event(marker)
+            raise
         result = {
             "module": "wazuh", "version": VERSION, "docker_commit": LOCK["docker_commit"],
             "time_utc": now.isoformat(), "synthetic": True, "agent": AGENT,
