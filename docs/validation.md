@@ -4,7 +4,7 @@ This page distinguishes live integration tests from tooling candidates. Passing 
 
 ## Current reproducible test suite
 
-[GitHub Actions run 50513757762](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50513757762) tested commit `dc74ac92a3266b59badb0b958a750919b6d52d0a` on GitHub-hosted Ubuntu. Tests run with synthetic data only. The run's artifacts contain sanitized JSON, not real operational telemetry or credentials.
+[GitHub Actions run 50513757762](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50513757762) tested commit `dc74ac92a3266b59badb0b958a750919b6d52d0a` on GitHub-hosted Ubuntu. Tests run with synthetic data only. The run's artifacts contain sanitized JSON, not real operational telemetry or credentials. GitHub artifact retention is 30 days; this page preserves the observed outcomes and source run links.
 
 | Test | Observed result | Scope |
 |---|---|---|
@@ -17,6 +17,10 @@ This page distinguishes live integration tests from tooling candidates. Passing 
 ## Second run
 
 [GitHub Actions run 50514321885](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50514321885) tested commit `728ed2a3d11a54a81a71703da288a5b69d5cbe9e`. Unit checks and signed restic backup/restore passed a second time; Wazuh stack health, agent enrollment and log collector daemon readiness passed. The unique synthetic event was not found within the search timeout. No detection claim is made. The next revision checks authenticated indexer connectivity, verifies the injected line inside the agent, broadens search across normalized event streams and adds bounded retries and sanitized failure diagnostics.
+
+## Third run
+
+[GitHub Actions run 50515216385](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50515216385) tests commit `9066b5f7643648bfe34e42ccf200a683108ecc42`. The unit tests, signed restic recovery test and Wazuh's central deployment have passed. The end-to-end synthetic Wazuh detection test was still in progress when this record was updated; follow the run for the final result. The workflow publishes the SIEM evidence artifact only when all assertions succeed.
 
 ## Control relevance
 
