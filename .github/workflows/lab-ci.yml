@@ -95,13 +95,14 @@ jobs:
         run: |
           python3 scripts/wazuh_lab.py demo
           echo '### Wazuh SIEM: PASS' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Central services healthy, internal test agent active, unique synthetic authentication event indexed and security finding observed.' >> "$GITHUB_STEP_SUMMARY"
-      - name: Publish synthetic SIEM evidence
+          echo 'Central services healthy, internal test agent active, unique classified synthetic authentication failure indexed and security finding correlated to the exact source document.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish synthetic SIEM evidence (including partial results)
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wazuh-siem-evidence
           path: .sgcyber/wazuh-evidence.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
       - name: Stop stack on disposable runner
         if: always()

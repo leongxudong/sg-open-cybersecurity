@@ -204,10 +204,10 @@ class Lab:
         return any(x.get("name") == AGENT and x.get("status") == "active"
                    for x in data.get("data", {}).get("affected_items", []))
 
-    def index_request(self, path, query=None):
+    def index_request(self, path, query=None, method=None):
         password = self.credentials("indexer", "WAZUH_INDEXER_ADMIN_PASSWORD")
         config = self.curl_config(user="admin:" + password, data=query,
-                                  method="POST" if query is not None else "GET")
+                                  method=method or ("POST" if query is not None else "GET"))
         response = self.exec("wazuh.indexer", "curl", "-fsS", "--max-time", "20",
                              "--cacert", "/usr/share/wazuh-indexer/config/certs/root-ca.pem",
                              "-K", "-", "https://wazuh.indexer:9200/" + path,
@@ -220,20 +220,51 @@ class Lab:
                 "Indexer reported search timeout or failed shard")
         return result.get("hits", {}).get("hits", [])
 
+    def detector_status(self):
+        data = self.index_request("_plugins/_security_analytics/detectors/_search",
+                                  {"size": 500, "query": {"match_all": {}}})
+        return detector_summary(data.get("hits", {}).get("hits", []))
+
+    def await_auth_detector(self):
+        # Service health alone does not imply that the standard detector exists.
+        # Wazuh may skip detector creation if the event streams were not ready
+        # during the initial content sync. Request the documented update once.
+        def ready():
+            status = self.detector_status()
+            return status if status["authentication_enabled"] else None
+
+        try:
+            return wait_for(ready, 75, "enabled authentication detector")
+        except LabError:
+            print("Authentication detector not ready; requesting documented content synchronization.", flush=True)
+            try:
+                self.index_request("_plugins/_content_manager/update", method="POST")
+            except LabError as exc:
+                print("Content synchronization response:", exc, flush=True)
+        try:
+            return wait_for(ready, 240, "enabled authentication detector after content synchronization")
+        except LabError:
+            # Keep testing the real pipeline even if the detector-name heuristic
+            # does not recognize the currently installed upstream ruleset.
+            print("Authentication detector readiness unconfirmed; checking actual indexed findings.", flush=True)
+            try:
+                return self.detector_status()
+            except LabError as exc:
+                print("Detector search diagnostic:", exc, flush=True)
+                return {"available": False}
+
     def diagnose_event(self, marker):
-        # Diagnostics print only a source-presence flag and stream names, not logs.
+        # Never dump raw logs, all settings, or API responses into public CI.
+        for pattern in ("wazuh-events-v5-*", "wazuh-findings-v5-*"):
+            try:
+                data = self.index_request("_data_stream/" + pattern)
+                print("Streams:", [x.get("name") for x in data.get("data_streams", [])], flush=True)
+            except LabError as exc:
+                print("Could not list streams:", exc, flush=True)
         try:
-            flag = self.exec("wazuh.manager", "sh", "-c",
-                 'if grep -R -qF -- "$1" /var/wazuh-manager/logs/standard-wazuh-events-v5 2>/dev/null; then echo yes; else echo no; fi',
-                 "sgcyber", marker)
-            print("Unique marker found in manager normalization logs:", flag, flush=True)
+            print("Detector status:", json.dumps(self.detector_status()), flush=True)
         except LabError as exc:
-            print("Could not inspect manager normalization logs:", exc, flush=True)
-        try:
-            data = self.index_request("_data_stream/wazuh-events-v5-*")
-            print("Event streams:", [x.get("name") for x in data.get("data_streams", [])], flush=True)
-        except LabError as exc:
-            print("Could not list event streams:", exc, flush=True)
+            print("Detector status diagnostic:", exc, flush=True)
 
     def ensure_agent(self):
         # Always use the isolated internal Compose network and single-use token.
@@ -272,9 +303,32 @@ class Lab:
                  self.exec("wazuh.agent", "/var/ossec/bin/wazuh-control", "status").lower(),
                  90, "log collector daemon running")
         time.sleep(5)
+        readiness = self.await_auth_detector()
+        print("Detector readiness:", json.dumps(readiness), flush=True)
         marker = "sgcyberlab" + secrets.token_hex(6)
         now = dt.datetime.now(dt.timezone.utc)
-        def emit(attempt):
+        result = {
+            "module": "wazuh", "version": VERSION, "docker_commit": LOCK["docker_commit"],
+            "time_utc": now.isoformat(), "synthetic": True, "agent": AGENT,
+            "checks": {"central_services_healthy": True, "agent_active": True,
+                       "authentication_detector_ready": bool(readiness.get("authentication_enabled")),
+                       "unique_event_found": False, "unique_finding_found": False},
+            "synthetic_username": marker, "synthetic_ip": IP,
+            "detector_status": readiness,
+            "limits": "Synthetic Docker lab, not production coverage or certification evidence."
+        }
+        evidence.parent.mkdir(parents=True, exist_ok=True)
+
+        def save():
+            evidence.write_text(json.dumps(result, indent=2) + "\n")
+
+        save()
+        attempt = 0
+        next_retry = 0
+        seen = {}
+
+        def emit():
+            nonlocal attempt, next_retry
             timestamp = dt.datetime.now(dt.timezone.utc)
             stamp = timestamp.strftime("%b ") + f"{timestamp.day:2}" + timestamp.strftime(" %H:%M:%S")
             line = f"{stamp} sgcyber-demo sshd[2201]: Failed password for invalid user {marker} from {IP} port {50688 + attempt} ssh2"
@@ -282,54 +336,56 @@ class Lab:
                 stream.write(line + "\n")
             self.exec("wazuh.agent", "grep", "-qF", marker, LOG)
             print("PASS: synthetic test line visible inside agent container", flush=True)
-
-        emit(0)
-        print("Waiting for indexing and detection.", flush=True)
-        next_retry = time.monotonic() + 30
-        attempt = 0
-        last_error = None
+            attempt += 1
+            next_retry = time.monotonic() + 45
 
         def find_event():
-            nonlocal next_retry, attempt, last_error
-            if attempt < 3 and time.monotonic() >= next_retry:
-                attempt += 1
-                emit(attempt)
-                next_retry = time.monotonic() + 30
-            # Search actual normalized documents rather than guessing a decoder field.
-            try:
-                hits = self.index_search("wazuh-events-v5-*",
-                    {"size": 500, "query": {"match_all": {}}, "sort": [{"@timestamp": {"order":"desc", "unmapped_type":"date"}}]})
-                return find_marker(hits, marker, required=IP)
-            except (LabError, ValueError) as exc:
-                if str(exc) != last_error:
-                    print("Indexer search diagnostic:", exc, flush=True)
-                    last_error = str(exc)
-                return None
+            if attempt < 8 and time.monotonic() >= next_retry:
+                emit()
+            # Find every synthetic retry, and distinguish a raw log from a
+            # correctly classified failed authentication event.
+            hits = self.index_search("wazuh-events-v5-*",
+                {"size": 500, "query": {"match_all": {}},
+                 "sort": [{"@timestamp": {"order": "desc", "unmapped_type": "date"}}]})
+            for hit in hits:
+                if find_marker([hit], marker, required=IP):
+                    summary = event_summary(hit, marker)
+                    if result.get("last_observed_event") != summary:
+                        result["last_observed_event"] = summary
+                        print("Synthetic event classification:", json.dumps(summary), flush=True)
+                        save()
+                    if is_auth_event(hit, marker):
+                        seen[(hit["_index"], hit["_id"])] = hit
+            return next(iter(seen.values()), None)
 
         def find_finding():
+            find_event()
+            if not seen:
+                return None
             hits = self.index_search("wazuh-findings-v5-*",
-                  {"size": 500, "query": {"match_all": {}}, "sort": [{"@timestamp": {"order": "desc", "unmapped_type": "date"}}]})
-            return find_marker(hits, marker)
+                {"size": 100, "query": {"terms": {"event.doc_id": [key[1] for key in seen]}}})
+            return correlated_finding(hits, seen, marker)
 
         try:
-            event = wait_for(find_event, 240, "unique normalized authentication event")
-            finding = wait_for(find_finding, 300, "unique security finding")
+            first_event = wait_for(find_event, 240, "classified synthetic authentication failure")
+            result["checks"]["unique_event_found"] = True
+            result["event_index"] = first_event["_index"]
+            result["event_id"] = first_event["_id"]
+            save()
+            finding = wait_for(find_finding, 360, "security finding correlated to a synthetic event ID")
         except LabError:
             self.diagnose_event(marker)
             raise
-        result = {
-            "module": "wazuh", "version": VERSION, "docker_commit": LOCK["docker_commit"],
-            "time_utc": now.isoformat(), "synthetic": True, "agent": AGENT,
-            "checks": {"central_services_healthy": True, "agent_active": True,
-                       "unique_event_found": True, "unique_finding_found": True},
-            "synthetic_username": marker, "synthetic_ip": IP,
-            "event_index": event["_index"], "event_id": event["_id"],
+        event = finding["_source"]["event"]
+        rule = finding["_source"]["wazuh"]["rule"]
+        result.update({
+            "event_index": event["index"], "event_id": event["doc_id"],
             "finding_index": finding["_index"], "finding_id": finding["_id"],
-            "limits": "Synthetic Docker lab, not production coverage or certification evidence."
-        }
-        evidence.parent.mkdir(parents=True, exist_ok=True)
-        evidence.write_text(json.dumps(result, indent=2) + "\n")
-        print("PASS: enrolled agent, indexed synthetic event and corresponding security finding.")
+            "rule_id": rule["id"], "rule_title": rule.get("title")
+        })
+        result["checks"]["unique_finding_found"] = True
+        save()
+        print("PASS: enrolled agent, indexed synthetic event and ID-correlated security finding.")
         print("Sanitized evidence:", evidence)
 
     def down(self):
@@ -342,6 +398,51 @@ def find_marker(hits, marker, required=None):
     for hit in hits:
         content = json.dumps(hit.get("_source", {}), sort_keys=True)
         if marker in content and (required is None or required in content):
+            return hit
+    return None
+
+
+def detector_summary(hits):
+    names = []
+    authentication = []
+    for hit in hits:
+        source = hit.get("_source", {})
+        detector = source.get("detector", source)
+        if detector.get("enabled") is not True:
+            continue
+        name = detector.get("name", "")
+        if name:
+            names.append(name)
+        if "auth" in (name + " " + str(detector.get("detector_type", ""))).lower():
+            authentication.append(name)
+    return {"available": True, "detectors_returned": len(hits),
+            "enabled_count": len(names), "authentication_enabled": sorted(authentication)}
+
+
+def event_summary(hit, marker):
+    source = hit.get("_source", {})
+    event = source.get("event", {})
+    return {"index": hit.get("_index"), "dataset": event.get("dataset"),
+            "outcome": event.get("outcome"), "category": event.get("category"),
+            "action": event.get("action"), "timestamp": source.get("@timestamp"),
+            "integration": source.get("wazuh", {}).get("integration", {}).get("name"),
+            "username_matches": source.get("user", {}).get("name") == marker,
+            "ip_matches": source.get("source", {}).get("ip") == IP}
+
+
+def is_auth_event(hit, marker):
+    summary = event_summary(hit, marker)
+    return (summary["username_matches"] and summary["ip_matches"]
+            and summary["dataset"] == "system-auth" and summary["outcome"] == "failure")
+
+
+def correlated_finding(hits, seen, marker):
+    for hit in hits:
+        source = hit.get("_source", {})
+        event = source.get("event", {})
+        if ((event.get("index"), event.get("doc_id")) in seen
+                and source.get("wazuh", {}).get("rule", {}).get("id")
+                and is_auth_event(hit, marker)):
             return hit
     return None
 

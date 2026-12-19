@@ -51,6 +51,39 @@ class LabTests(unittest.TestCase):
         self.assertIsNone(w.find_marker(hits, "sgtest", "192.0.2.99"))
         self.assertIsNone(w.find_marker(hits, "never-found"))
 
+    def test_classified_event_and_exact_finding_correlation(self):
+        marker = "sgcyberlab123"
+        hit = {"_index": ".ds-wazuh-events-v5-system-activity-000001", "_id": "event1",
+               "_source": {"event": {"dataset": "system-auth", "outcome": "failure"},
+                           "user": {"name": marker}, "source": {"ip": w.IP}}}
+        self.assertTrue(w.is_auth_event(hit, marker))
+        raw = {"_source": {"event": {"original": marker + " " + w.IP}}}
+        self.assertIsNotNone(w.find_marker([raw], marker, w.IP))
+        self.assertFalse(w.is_auth_event(raw, marker))
+        finding = json.loads(json.dumps(hit))
+        finding["_index"] = ".ds-wazuh-findings-v5-system-activity-000001"
+        finding["_id"] = "finding1"
+        finding["_source"]["event"].update({"doc_id": "event1", "index": hit["_index"]})
+        finding["_source"]["wazuh"] = {"rule": {"id": "rule1"}}
+        seen = {(hit["_index"], hit["_id"]): hit}
+        self.assertIs(w.correlated_finding([finding], seen, marker), finding)
+        finding["_source"]["event"]["doc_id"] = "unrelated"
+        self.assertIsNone(w.correlated_finding([finding], seen, marker))
+        finding["_source"]["event"]["doc_id"] = "event1"
+        finding["_source"]["event"]["index"] = "wrong-index"
+        self.assertIsNone(w.correlated_finding([finding], seen, marker))
+        finding["_source"]["event"]["index"] = hit["_index"]
+        del finding["_source"]["wazuh"]["rule"]["id"]
+        self.assertIsNone(w.correlated_finding([finding], seen, marker))
+
+    def test_enabled_detectors_only(self):
+        hits = [{"_source": {"name": "normalized-authentication", "enabled": True}},
+                {"_source": {"name": "system-auth", "enabled": False}},
+                {"_source": {"detector": {"name": "other", "enabled": True}}}]
+        result = w.detector_summary(hits)
+        self.assertEqual(result["authentication_enabled"], ["normalized-authentication"])
+        self.assertEqual(result["enabled_count"], 2)
+
     def test_unique_project(self):
         self.assertNotEqual(self.lab.project, w.Lab(Path(self.tmp.name)/"other").project)
 

@@ -20,7 +20,9 @@ This page distinguishes live integration tests from tooling candidates. Passing 
 
 ## Third run
 
-[GitHub Actions run 50515216385](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50515216385) tests commit `9066b5f7643648bfe34e42ccf200a683108ecc42`. The unit tests, signed restic recovery test and Wazuh's central deployment have passed. The end-to-end synthetic Wazuh detection test was still in progress when this record was updated; follow the run for the final result. The workflow publishes the SIEM evidence artifact only when all assertions succeed.
+[GitHub Actions run 50515216385](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50515216385) tests commit `9066b5f7643648bfe34e42ccf200a683108ecc42`. The unit tests, signed restic recovery test and Wazuh's central deployment have passed. Authenticated indexer connectivity, agent enrollment, collector readiness, synthetic line visibility and unique event indexing all passed. The subsequent finding search timed out; the end-to-end detection gate failed. The indexed document's classification was not recorded, so this is evidence of ingestion only, not proof of detection.
+
+The next revision checks for an enabled authentication detector before event injection, requests the documented content synchronization when readiness is not established, checks the structured authentication fields, and requires the finding to refer to the exact source index and document ID with a rule ID. It publishes sanitized partial evidence even on failure. See [Wazuh detector synchronization troubleshooting](https://documentation.wazuh.com/current/wazuh-cti/troubleshooting.html) and [finding fields](https://documentation.wazuh.com/current/user-manual/reference/wazuh-common-schema/wcs-field-reference/findings-fields.html).
 
 ## Control relevance
 
