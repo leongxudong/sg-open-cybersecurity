@@ -1,0 +1,8 @@
+# Downloads, caches, binary installations and private runtime state
+.sgcyber/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example

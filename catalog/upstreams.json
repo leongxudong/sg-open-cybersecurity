@@ -1,0 +1,345 @@
+[
+  {
+    "id": "grc",
+    "remote": "https://github.com/intuitem/ciso-assistant-community.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "glpi",
+    "remote": "https://github.com/glpi-project/glpi.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "osquery",
+    "remote": "https://github.com/osquery/osquery.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "wazuh",
+    "remote": "https://github.com/wazuh/wazuh.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "greenbone",
+    "remote": "https://github.com/greenbone/openvas-scanner.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "defectdojo",
+    "remote": "https://github.com/DefectDojo/django-DefectDojo.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "keycloak",
+    "remote": "https://github.com/keycloak/keycloak.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "samba",
+    "remote": "https://github.com/samba-team/samba.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "jumpserver",
+    "remote": "https://github.com/jumpserver/jumpserver.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "openbao",
+    "remote": "https://github.com/openbao/openbao.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "vaultwarden",
+    "remote": "https://github.com/dani-garcia/vaultwarden.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "opnsense",
+    "remote": "https://github.com/opnsense/core.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "suricata",
+    "remote": "https://github.com/OISF/suricata.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "zeek",
+    "remote": "https://github.com/zeek/zeek.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "packetfence",
+    "remote": "https://github.com/inverse-inc/packetfence.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "wireguard",
+    "remote": "https://git.zx2c4.com/wireguard-tools",
+    "release_strategy": "stable-tag",
+    "scope": "wireguard-tools only, not kernel or OS clients",
+    "core": false
+  },
+  {
+    "id": "ansible",
+    "remote": "https://github.com/ansible/ansible.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "openscap",
+    "remote": "https://github.com/OpenSCAP/openscap.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "iris",
+    "remote": "https://github.com/dfir-iris/iris-web.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "shuffle",
+    "remote": "https://github.com/Shuffle/Shuffle.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "velociraptor",
+    "remote": "https://github.com/Velocidex/velociraptor.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "restic",
+    "remote": "https://github.com/restic/restic.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "borg",
+    "remote": "https://github.com/borgbackup/borg.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "pbs",
+    "remote": "https://git.proxmox.com/git/proxmox-backup.git",
+    "release_strategy": "stable-tag",
+    "scope": "main source repository, not package dependencies",
+    "core": false
+  },
+  {
+    "id": "moodle",
+    "remote": "https://github.com/moodle/moodle.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "gophish",
+    "remote": "https://github.com/gophish/gophish.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": true
+  },
+  {
+    "id": "clamav",
+    "remote": "https://github.com/Cisco-Talos/clamav.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "rspamd",
+    "remote": "https://github.com/rspamd/rspamd.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "cryptomator",
+    "remote": "https://github.com/cryptomator/cryptomator.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "veracrypt",
+    "remote": "https://github.com/veracrypt/VeraCrypt.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "nextcloud",
+    "remote": "https://github.com/nextcloud/server.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "bookstack",
+    "remote": "https://github.com/BookStackApp/BookStack.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "openproject",
+    "remote": "https://github.com/opf/openproject.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "openmetadata",
+    "remote": "https://github.com/open-metadata/OpenMetadata.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "netbox",
+    "remote": "https://github.com/netbox-community/netbox.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "fleet",
+    "remote": "https://github.com/fleetdm/fleet.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "headwind",
+    "remote": "https://github.com/h-mdm/hmdm-server.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "zap",
+    "remote": "https://github.com/zaproxy/zaproxy.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "trivy",
+    "remote": "https://github.com/aquasecurity/trivy.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "gitleaks",
+    "remote": "https://github.com/gitleaks/gitleaks.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "semgrep",
+    "remote": "https://github.com/semgrep/semgrep.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "misp",
+    "remote": "https://github.com/MISP/MISP.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "amass",
+    "remote": "https://github.com/owasp-amass/amass.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "zoneminder",
+    "remote": "https://github.com/ZoneMinder/zoneminder.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "prowler",
+    "remote": "https://github.com/prowler-cloud/prowler.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "kyverno",
+    "remote": "https://github.com/kyverno/kyverno.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "opa",
+    "remote": "https://github.com/open-policy-agent/opa.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "aiverify",
+    "remote": "https://github.com/aiverify-foundation/aiverify.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  },
+  {
+    "id": "garak",
+    "remote": "https://github.com/NVIDIA/garak.git",
+    "release_strategy": "github-release-or-stable-tag",
+    "scope": "primary project source only; dependencies and edition not verified",
+    "core": false
+  }
+]

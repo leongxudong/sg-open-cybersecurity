@@ -24,7 +24,7 @@ Connect systems with documented, authenticated interfaces only once compatibilit
 
 | Phase | Delivery | Exit criteria |
 |---|---|---|
-| 0 (current) | Catalogue, mappings and gaps | Structural checks pass; no deployment claim |
+| 0 (current) | Catalogue, mappings, gaps and source acquisition CLI | Structural checks and offline acquisition tests pass; no deployment claim |
 | 1 | Lab inventory, backup and Wazuh | Enrolled test endpoints, searchable test events, protected restore verified |
 | 2 | Greenbone and DefectDojo | Authorized test asset scan, deduplicated finding, assigned owner, remediation and retest |
 | 3 | Identity, privilege, hardening, network and IR | Test MFA, revoke access, baseline drift, segmentation, safe alert and case handling |
@@ -42,3 +42,5 @@ Lab sizing depends on event rates, retention, endpoint count, scanner workload a
 - Patch, backup, restore, access control and operational owner defined.
 
 A module may progress from candidate to documented, lab-tested, integrated, then operationally validated. Certification requires independent scope-specific assessment; even a lab-tested module is not proof of production compliance.
+
+See the [deployment guide](deployment.md) for the version-aware source downloader, restic binary installer and Wazuh preparation command. Deployment and integration are still a module-by-module effort.

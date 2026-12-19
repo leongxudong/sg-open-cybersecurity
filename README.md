@@ -31,9 +31,23 @@ A practical, open-source cybersecurity reference implementation for Singapore or
 | Backup and recovery | restic |
 | Awareness | Moodle + Gophish |
 
+## Download the latest candidate versions
+
+With Python 3.10+ and Git installed:
+
+```bash
+git clone https://github.com/leongxudong/sg-open-cybersecurity.git
+cd sg-open-cybersecurity
+python3 scripts/sgcyber.py download --all
+```
+
+This attempts all 49 upstream **source archives**, selecting published stable releases where available, with numeric tag fallback explicitly marked for review. It does not install or execute them. Use `download --core`, `download --tool wazuh`, `update --all` or `verify` to select tools, check updates and validate local archives. The version manifest is stored in an ignored local workspace.
+
+[Deployment guide](docs/deployment.md): CLI commands, source rollback, signed restic binary staging, official Wazuh Docker preparation and planned core deployment. Full core installation is not yet available.
+
 ## Status
 
-Initial documentation and candidate catalogue only. No tool has been deployed, integrated, benchmarked or validated by this repository yet. A tool mapping does **not** demonstrate that any requirement is satisfied. Free software licenses do not eliminate hardware, hosting, storage, service, maintenance, audit or staffing costs.
+Initial documentation, candidate catalogue and source acquisition CLI with offline tests. No third-party tool has been deployed, integrated or benchmarked by this repository yet; live upstream and publisher-signature tests remain outstanding. A tool mapping does **not** demonstrate that any requirement is satisfied. Free software licenses do not eliminate hardware, hosting, storage, service, maintenance, audit or staffing costs.
 
 The immediate next work is to build reproducible, version-pinned lab modules one by one and capture tests, configuration and operating evidence. Begin with [vulnerability management](playbooks/vulnerability-management.md) and [security monitoring](playbooks/security-monitoring.md). ISO/IEC 27001 and NIST crosswalks are later work.
 
