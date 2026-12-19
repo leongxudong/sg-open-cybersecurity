@@ -1,0 +1,492 @@
+[
+  {
+    "id": "grc",
+    "name": "CISO Assistant Community",
+    "purpose": "Governance, risk and control register",
+    "url": "https://github.com/intuitem/ciso-assistant-community",
+    "license": "AGPL-3.0; community edition",
+    "limits": "Commercial integrations/features excluded; evidence and approvals remain manual.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "glpi",
+    "name": "GLPI",
+    "purpose": "Asset inventory and service desk",
+    "url": "https://github.com/glpi-project/glpi",
+    "license": "GPL-3.0",
+    "limits": "Agent coverage and reconciliation required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "osquery",
+    "name": "osquery",
+    "purpose": "Endpoint inventory and state queries",
+    "url": "https://github.com/osquery/osquery",
+    "license": "Apache-2.0",
+    "limits": "Not an MDM or prevention agent.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "wazuh",
+    "name": "Wazuh",
+    "purpose": "SIEM, endpoint monitoring, configuration assessment",
+    "url": "https://github.com/wazuh/wazuh",
+    "license": "GPL-2.0; check component licenses",
+    "limits": "Not a staffed SOC or full endpoint prevention replacement.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "greenbone",
+    "name": "Greenbone Community Edition / OpenVAS",
+    "purpose": "Vulnerability scanning",
+    "url": "https://github.com/greenbone/openvas-scanner",
+    "license": "GPL family; component-specific",
+    "limits": "Community feed differs from enterprise feed; verify freshness.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "defectdojo",
+    "name": "DefectDojo",
+    "purpose": "Finding tracking and remediation workflow",
+    "url": "https://github.com/DefectDojo/django-DefectDojo",
+    "license": "BSD-3-Clause",
+    "limits": "Imports and asset normalization require setup.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "keycloak",
+    "name": "Keycloak",
+    "purpose": "Identity federation, SSO and MFA",
+    "url": "https://github.com/keycloak/keycloak",
+    "license": "Apache-2.0",
+    "limits": "Application integration required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "samba",
+    "name": "Samba AD",
+    "purpose": "Directory and domain services",
+    "url": "https://github.com/samba-team/samba",
+    "license": "GPL-3.0-or-later",
+    "limits": "Not equivalent to cloud conditional access.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "jumpserver",
+    "name": "JumpServer Community",
+    "purpose": "Privileged access gateway and session controls",
+    "url": "https://github.com/jumpserver/jumpserver",
+    "license": "GPL; verify release and edition",
+    "limits": "Use supported releases; check free features against required PAM scope.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "openbao",
+    "name": "OpenBao",
+    "purpose": "Secrets management",
+    "url": "https://github.com/openbao/openbao",
+    "license": "MPL-2.0",
+    "limits": "Protect root credentials and recovery material.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "vaultwarden",
+    "name": "Vaultwarden",
+    "purpose": "Password vault",
+    "url": "https://github.com/dani-garcia/vaultwarden",
+    "license": "AGPL-3.0",
+    "limits": "Unofficial Bitwarden-compatible server; not enterprise PAM.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "opnsense",
+    "name": "OPNsense",
+    "purpose": "Firewall and network segmentation",
+    "url": "https://github.com/opnsense/core",
+    "license": "BSD-2-Clause",
+    "limits": "Hardware, deployment and rule review required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "suricata",
+    "name": "Suricata",
+    "purpose": "Network IDS/IPS",
+    "url": "https://github.com/OISF/suricata",
+    "license": "GPL-2.0",
+    "limits": "Sensor placement and signature tuning required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "zeek",
+    "name": "Zeek",
+    "purpose": "Network security telemetry",
+    "url": "https://github.com/zeek/zeek",
+    "license": "BSD-3-Clause",
+    "limits": "Passive monitoring; visibility depends on traffic access.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "packetfence",
+    "name": "PacketFence",
+    "purpose": "Network access control",
+    "url": "https://github.com/inverse-inc/packetfence",
+    "license": "GPL family; verify release",
+    "limits": "Requires supported network infrastructure.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "wireguard",
+    "name": "WireGuard",
+    "purpose": "Encrypted network tunnels",
+    "url": "https://www.wireguard.com/",
+    "license": "Component-specific open-source licenses",
+    "limits": "VPN is not identity-aware access management.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "ansible",
+    "name": "Ansible Core",
+    "purpose": "Configuration and patch orchestration",
+    "url": "https://github.com/ansible/ansible",
+    "license": "GPL-3.0-or-later",
+    "limits": "Platform-native update mechanisms still required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "openscap",
+    "name": "OpenSCAP",
+    "purpose": "Configuration baseline assessment",
+    "url": "https://github.com/OpenSCAP/openscap",
+    "license": "LGPL-2.1",
+    "limits": "Benchmark/profile and OS support vary.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "iris",
+    "name": "DFIR-IRIS",
+    "purpose": "Incident case management",
+    "url": "https://github.com/dfir-iris/iris-web",
+    "license": "LGPL-3.0",
+    "limits": "Requires responders and documented workflow.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "shuffle",
+    "name": "Shuffle",
+    "purpose": "Security workflow automation",
+    "url": "https://github.com/Shuffle/Shuffle",
+    "license": "AGPL-3.0; verify edition",
+    "limits": "Check connectors; some external APIs cost money.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "velociraptor",
+    "name": "Velociraptor",
+    "purpose": "Endpoint forensic collection",
+    "url": "https://github.com/Velocidex/velociraptor",
+    "license": "AGPL-3.0",
+    "limits": "Limit collection scope, access and retention.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "restic",
+    "name": "restic",
+    "purpose": "Encrypted backup and restore",
+    "url": "https://github.com/restic/restic",
+    "license": "BSD-2-Clause",
+    "limits": "Independent storage and restore drills required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "borg",
+    "name": "BorgBackup",
+    "purpose": "Deduplicated encrypted backups",
+    "url": "https://github.com/borgbackup/borg",
+    "license": "BSD-3-Clause",
+    "limits": "Ensure isolated backup credentials and offsite copies.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "pbs",
+    "name": "Proxmox Backup Server",
+    "purpose": "Virtualization backup and recovery",
+    "url": "https://pbs.proxmox.com/",
+    "license": "AGPL-3.0; component-specific",
+    "limits": "Support subscriptions optional; separate storage required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "moodle",
+    "name": "Moodle",
+    "purpose": "Security awareness learning",
+    "url": "https://github.com/moodle/moodle",
+    "license": "GPL-3.0-or-later",
+    "limits": "Needs course content, completion tracking and follow-up.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "gophish",
+    "name": "Gophish",
+    "purpose": "Authorized phishing simulations",
+    "url": "https://github.com/gophish/gophish",
+    "license": "MIT",
+    "limits": "Written authorization, safe simulations and privacy safeguards required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "clamav",
+    "name": "ClamAV",
+    "purpose": "Malware file scanning",
+    "url": "https://github.com/Cisco-Talos/clamav",
+    "license": "GPL-2.0",
+    "limits": "On-access prevention is platform-dependent; not enterprise EPP.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "rspamd",
+    "name": "Rspamd",
+    "purpose": "Email spam and threat filtering",
+    "url": "https://github.com/rspamd/rspamd",
+    "license": "Apache-2.0",
+    "limits": "Mail gateway integration and tuning required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "cryptomator",
+    "name": "Cryptomator",
+    "purpose": "File encryption",
+    "url": "https://github.com/cryptomator/cryptomator",
+    "license": "GPL-3.0; desktop",
+    "limits": "Mobile store apps may have charges; not DLP.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "veracrypt",
+    "name": "VeraCrypt",
+    "purpose": "Volume encryption",
+    "url": "https://github.com/veracrypt/VeraCrypt",
+    "license": "Mixed licenses; verify suitability",
+    "limits": "License review required; not DLP or central key management.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud Server",
+    "purpose": "Controlled file sharing",
+    "url": "https://github.com/nextcloud/server",
+    "license": "AGPL-3.0",
+    "limits": "Not a full CASB or DLP; enterprise apps excluded.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "bookstack",
+    "name": "BookStack",
+    "purpose": "Policy and procedural documentation",
+    "url": "https://github.com/BookStackApp/BookStack",
+    "license": "MIT",
+    "limits": "Approval and version governance must be designed.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "openproject",
+    "name": "OpenProject Community",
+    "purpose": "Project tracking",
+    "url": "https://github.com/opf/openproject",
+    "license": "GPL-3.0; community edition",
+    "limits": "Enterprise add-ons excluded.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "openmetadata",
+    "name": "OpenMetadata",
+    "purpose": "Data inventory and classification support",
+    "url": "https://github.com/open-metadata/OpenMetadata",
+    "license": "Apache-2.0",
+    "limits": "Classification coverage varies; not DLP.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "netbox",
+    "name": "NetBox",
+    "purpose": "Network infrastructure inventory",
+    "url": "https://github.com/netbox-community/netbox",
+    "license": "Apache-2.0",
+    "limits": "Inventory must be reconciled with reality.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "fleet",
+    "name": "Fleet Free",
+    "purpose": "Endpoint inventory and management",
+    "url": "https://github.com/fleetdm/fleet",
+    "license": "MIT free components; check premium boundaries",
+    "limits": "Some management, deployment and conditional access features are paid.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "headwind",
+    "name": "Headwind MDM Community",
+    "purpose": "Android device management",
+    "url": "https://github.com/h-mdm/hmdm-server",
+    "license": "Community edition; verify release license",
+    "limits": "Android-focused; check enterprise-only policy controls.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "zap",
+    "name": "OWASP ZAP",
+    "purpose": "Web application security testing",
+    "url": "https://github.com/zaproxy/zaproxy",
+    "license": "Apache-2.0",
+    "limits": "Authorized testing only; manual review required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "trivy",
+    "name": "Trivy",
+    "purpose": "Dependency, image and configuration scanning",
+    "url": "https://github.com/aquasecurity/trivy",
+    "license": "Apache-2.0",
+    "limits": "Database freshness and CI configuration required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "gitleaks",
+    "name": "Gitleaks",
+    "purpose": "Secret scanning",
+    "url": "https://github.com/gitleaks/gitleaks",
+    "license": "MIT",
+    "limits": "Rotate exposed credentials; scan results are sensitive.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "semgrep",
+    "name": "Semgrep Community Edition",
+    "purpose": "Static analysis",
+    "url": "https://github.com/semgrep/semgrep",
+    "license": "LGPL-2.1; check rule licenses",
+    "limits": "Paid platform and rule features excluded.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "misp",
+    "name": "MISP",
+    "purpose": "Threat intelligence sharing",
+    "url": "https://github.com/MISP/MISP",
+    "license": "AGPL-3.0",
+    "limits": "Validate feeds and privacy before sharing.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "amass",
+    "name": "OWASP Amass",
+    "purpose": "External asset discovery",
+    "url": "https://github.com/owasp-amass/amass",
+    "license": "Apache-2.0",
+    "limits": "Scope to authorized assets; external data providers may cost.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "zoneminder",
+    "name": "ZoneMinder",
+    "purpose": "Video surveillance recording",
+    "url": "https://github.com/ZoneMinder/zoneminder",
+    "license": "GPL-2.0",
+    "limits": "Privacy, physical hardware and human response required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "prowler",
+    "name": "Prowler Open Source",
+    "purpose": "Cloud posture assessment",
+    "url": "https://github.com/prowler-cloud/prowler",
+    "license": "Apache-2.0",
+    "limits": "Read-only credentials; cloud provider charges may apply.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "kyverno",
+    "name": "Kyverno",
+    "purpose": "Kubernetes policy enforcement",
+    "url": "https://github.com/kyverno/kyverno",
+    "license": "Apache-2.0",
+    "limits": "Cluster scope and policy testing required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "opa",
+    "name": "Open Policy Agent",
+    "purpose": "Policy-as-code",
+    "url": "https://github.com/open-policy-agent/opa",
+    "license": "Apache-2.0",
+    "limits": "Enforcement integration required.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "aiverify",
+    "name": "AI Verify",
+    "purpose": "AI governance testing",
+    "url": "https://github.com/aiverify-foundation/aiverify",
+    "license": "Apache-2.0",
+    "limits": "Check applicable test scope; not AI security certification.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  },
+  {
+    "id": "garak",
+    "name": "garak",
+    "purpose": "LLM security probing",
+    "url": "https://github.com/NVIDIA/garak",
+    "license": "Apache-2.0",
+    "limits": "Authorized systems only; model API charges may apply.",
+    "status": "candidate",
+    "license_review": "confirm at pinned release before deployment"
+  }
+]

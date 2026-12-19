@@ -1,0 +1,78 @@
+[
+  {
+    "id": "G01",
+    "name": "Enterprise DLP",
+    "priority": "high",
+    "controls": [
+      "CE:A.3",
+      "CT:B.9"
+    ],
+    "interim": "Classify data, encrypt files, minimize access and restrict external sharing.",
+    "exit": "Test enforceable endpoint, email, cloud and removable-media data policies for the actual scope.",
+    "status": "deferred"
+  },
+  {
+    "id": "G02",
+    "name": "Cross-platform MDM/UEM",
+    "priority": "high",
+    "controls": [
+      "CT:B.11",
+      "CE:A.6",
+      "CT:B.12"
+    ],
+    "interim": "Pilot Fleet Free and Headwind for supported devices; document uncovered platforms.",
+    "exit": "Validate enrollment, policy enforcement, remote actions and device compliance across platforms.",
+    "status": "deferred"
+  },
+  {
+    "id": "G03",
+    "name": "Endpoint malware prevention",
+    "priority": "high",
+    "controls": [
+      "CE:A.4",
+      "CT:B.13"
+    ],
+    "interim": "Use ClamAV for applicable file scanning, Wazuh for telemetry and existing platform protection where available; separate non-FOSS dependencies.",
+    "exit": "Demonstrate preventive blocking, tamper protection, alerting and response across in-scope OSs.",
+    "status": "deferred"
+  },
+  {
+    "id": "G04",
+    "name": "CASB / shadow IT and AI",
+    "priority": "high",
+    "controls": [
+      "CE:A.3",
+      "CT:B.9",
+      "CT:B.16"
+    ],
+    "interim": "Maintain approved service lists; use DNS/proxy metadata and identity controls where lawful.",
+    "exit": "Validate SaaS discovery, contextual policy enforcement and data protection across actual services.",
+    "status": "deferred"
+  },
+  {
+    "id": "G05",
+    "name": "Unified patching",
+    "priority": "high",
+    "controls": [
+      "CE:A.7",
+      "CT:B.12",
+      "CT:B.18"
+    ],
+    "interim": "Use Ansible and platform-native updates with asset-level exceptions and verified rescans.",
+    "exit": "Demonstrate complete OS, firmware and third-party patch coverage with rollback and reporting.",
+    "status": "deferred"
+  },
+  {
+    "id": "G06",
+    "name": "24/7 detection and response staffing",
+    "priority": "high",
+    "controls": [
+      "CE:A.9",
+      "CT:B.16",
+      "CT:B.21"
+    ],
+    "interim": "Define monitored hours, alert escalation and named incident contacts.",
+    "exit": "Demonstrate staffed coverage, tested escalation and response service levels based on risk.",
+    "status": "deferred"
+  }
+]

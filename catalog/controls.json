@@ -1,0 +1,492 @@
+[
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.1",
+    "domain": "People security awareness",
+    "category": "Assets",
+    "tools": [
+      "moodle",
+      "gophish"
+    ],
+    "evidence": "Training roster, completion and follow-up",
+    "fit": "partial",
+    "limitations": "Training and approved simulations must be operated by people.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.2",
+    "domain": "Hardware and software inventory",
+    "category": "Assets",
+    "tools": [
+      "glpi",
+      "osquery",
+      "netbox"
+    ],
+    "evidence": "Reconciled inventory and owner assignments",
+    "fit": "strong",
+    "limitations": "Unmanaged assets require discovery and reconciliation.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.3",
+    "domain": "Data identification and protection",
+    "category": "Assets",
+    "tools": [
+      "openmetadata",
+      "cryptomator",
+      "nextcloud"
+    ],
+    "evidence": "Data register, classification and encryption test",
+    "fit": "partial",
+    "limitations": "Classification, privacy and DLP remain incomplete.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.4",
+    "domain": "Malware protection",
+    "category": "Secure/protect",
+    "tools": [
+      "clamav",
+      "wazuh",
+      "rspamd"
+    ],
+    "evidence": "Coverage report and safe malware detection test",
+    "fit": "partial",
+    "limitations": "Enterprise endpoint prevention is a deferred gap.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.5",
+    "domain": "Access control",
+    "category": "Secure/protect",
+    "tools": [
+      "keycloak",
+      "samba",
+      "vaultwarden"
+    ],
+    "evidence": "Access review, MFA test and offboarding evidence",
+    "fit": "strong",
+    "limitations": "All in-scope systems and privileged access require review.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.6",
+    "domain": "Secure configuration",
+    "category": "Secure/protect",
+    "tools": [
+      "ansible",
+      "openscap",
+      "wazuh"
+    ],
+    "evidence": "Baseline, configuration assessment and remediation",
+    "fit": "strong",
+    "limitations": "Supported profiles and change approval required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.7",
+    "domain": "Software updates",
+    "category": "Update",
+    "tools": [
+      "ansible",
+      "glpi",
+      "greenbone"
+    ],
+    "evidence": "Patch inventory, exceptions and rescan results",
+    "fit": "partial",
+    "limitations": "Native OS and third-party patch delivery vary.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.8",
+    "domain": "Backup",
+    "category": "Backup",
+    "tools": [
+      "restic",
+      "borg",
+      "pbs"
+    ],
+    "evidence": "Backup logs and successful isolated restore test",
+    "fit": "strong",
+    "limitations": "Independent copies and restore ownership required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Essentials",
+    "id": "A.9",
+    "domain": "Incident response",
+    "category": "Respond",
+    "tools": [
+      "iris",
+      "wazuh",
+      "shuffle"
+    ],
+    "evidence": "Runbook, exercise and incident case records",
+    "fit": "strong",
+    "limitations": "Escalation and response staffing required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/47c6066b-71a7-449f-82e0-e8cf10ee126f/cyber-essentials-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.1",
+    "domain": "Security governance",
+    "first_classical_tier": "Promoter",
+    "tools": [
+      "grc"
+    ],
+    "evidence": "Approved responsibilities, oversight minutes",
+    "fit": "manual",
+    "limitations": "Management accountability cannot be automated.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.2",
+    "domain": "Policy management",
+    "first_classical_tier": "Promoter",
+    "tools": [
+      "bookstack",
+      "grc"
+    ],
+    "evidence": "Approved policies and review history",
+    "fit": "manual",
+    "limitations": "Requires management approval and adoption.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.3",
+    "domain": "Risk management",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "grc"
+    ],
+    "evidence": "Risk register and approved treatments",
+    "fit": "partial",
+    "limitations": "Risk identification and acceptance require human judgment.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.4",
+    "domain": "Security strategy",
+    "first_classical_tier": "Advocate",
+    "tools": [
+      "grc",
+      "openproject"
+    ],
+    "evidence": "Approved strategy, resources and progress review",
+    "fit": "manual",
+    "limitations": "Leadership decisions and funding required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.5",
+    "domain": "Compliance management",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "grc"
+    ],
+    "evidence": "Obligations register and evidence review",
+    "fit": "partial",
+    "limitations": "Legal, contractual and certification assessment remains manual.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.6",
+    "domain": "Audit and assurance",
+    "first_classical_tier": "Performer",
+    "tools": [
+      "grc",
+      "openscap"
+    ],
+    "evidence": "Audit plan, sample records and corrective actions",
+    "fit": "partial",
+    "limitations": "Independent audit and judgment required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.7",
+    "domain": "Security awareness",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "moodle",
+      "gophish"
+    ],
+    "evidence": "Completion and exercise evidence",
+    "fit": "strong",
+    "limitations": "Training content, approval and follow-up required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.8",
+    "domain": "Asset management",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "glpi",
+      "osquery",
+      "netbox"
+    ],
+    "evidence": "Inventory, owners and reconciliation",
+    "fit": "strong",
+    "limitations": "Cloud and unmanaged scope may need extra collectors.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.9",
+    "domain": "Data security and privacy",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "openmetadata",
+      "cryptomator",
+      "veracrypt",
+      "nextcloud"
+    ],
+    "evidence": "Classification, access tests and retention decisions",
+    "fit": "partial",
+    "limitations": "No comprehensive DLP or privacy governance replacement.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.10",
+    "domain": "Backup management",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "restic",
+      "borg",
+      "pbs"
+    ],
+    "evidence": "Backup schedule, protected copies and restore results",
+    "fit": "strong",
+    "limitations": "Storage and recovery environment required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.11",
+    "domain": "BYOD management",
+    "first_classical_tier": "Promoter",
+    "tools": [
+      "fleet",
+      "headwind"
+    ],
+    "evidence": "Device inventory, enrolment and compliance tests",
+    "fit": "partial",
+    "limitations": "Cross-platform enforcement and conditional access gap.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.12",
+    "domain": "System security",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "wazuh",
+      "ansible",
+      "openscap"
+    ],
+    "evidence": "Hardening assessment, patch and logging reports",
+    "fit": "strong",
+    "limitations": "System-specific configuration and patch exceptions require review.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.13",
+    "domain": "Malware protection",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "clamav",
+      "wazuh",
+      "rspamd"
+    ],
+    "evidence": "Prevention/detection coverage and controlled test",
+    "fit": "partial",
+    "limitations": "Endpoint prevention and response gap.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.14",
+    "domain": "Secure development",
+    "first_classical_tier": "Promoter",
+    "tools": [
+      "zap",
+      "trivy",
+      "gitleaks",
+      "semgrep"
+    ],
+    "evidence": "CI security reports and fix verification",
+    "fit": "strong",
+    "limitations": "Design review, authorization and risk signoff remain necessary.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.15",
+    "domain": "Access management",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "keycloak",
+      "samba",
+      "openbao",
+      "vaultwarden",
+      "jumpserver"
+    ],
+    "evidence": "MFA, account lifecycle, privilege reviews and session tests",
+    "fit": "strong",
+    "limitations": "Check application integration, PAM edition limits and admin separation.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.16",
+    "domain": "Threat monitoring",
+    "first_classical_tier": "Performer",
+    "tools": [
+      "wazuh",
+      "misp",
+      "suricata",
+      "zeek"
+    ],
+    "evidence": "Log source coverage, test detection and triage records",
+    "fit": "strong",
+    "limitations": "Continuous staffing and tuning are separate.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.17",
+    "domain": "Third-party risk",
+    "first_classical_tier": "Promoter",
+    "tools": [
+      "grc",
+      "bookstack"
+    ],
+    "evidence": "Supplier assessments and contractual reviews",
+    "fit": "partial",
+    "limitations": "Vendor evidence, negotiations and acceptance remain manual.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.18",
+    "domain": "Vulnerability assessment",
+    "first_classical_tier": "Promoter",
+    "tools": [
+      "greenbone",
+      "zap",
+      "defectdojo",
+      "amass"
+    ],
+    "evidence": "Authorized scan, prioritized findings, retest",
+    "fit": "strong",
+    "limitations": "Qualified penetration testing where required and remediation ownership.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.19",
+    "domain": "Physical and environmental security",
+    "first_classical_tier": "Practitioner",
+    "tools": [
+      "zoneminder",
+      "glpi"
+    ],
+    "evidence": "Physical access, inspection and environmental records",
+    "fit": "manual",
+    "limitations": "Facilities, locks and controls require site work.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.20",
+    "domain": "Network security",
+    "first_classical_tier": "Practitioner",
+    "tools": [
+      "opnsense",
+      "suricata",
+      "packetfence",
+      "wireguard"
+    ],
+    "evidence": "Network diagram, segmentation test and rule review",
+    "fit": "strong",
+    "limitations": "Hardware, boundaries and approved change controls required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.21",
+    "domain": "Incident management",
+    "first_classical_tier": "Supporter",
+    "tools": [
+      "iris",
+      "shuffle",
+      "velociraptor",
+      "wazuh"
+    ],
+    "evidence": "Incident procedures, exercises and case evidence",
+    "fit": "strong",
+    "limitations": "Human triage, notifications and response are required.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  },
+  {
+    "framework": "Cyber Trust",
+    "id": "B.22",
+    "domain": "Continuity and recovery",
+    "first_classical_tier": "Practitioner",
+    "tools": [
+      "restic",
+      "pbs",
+      "bookstack"
+    ],
+    "evidence": "Recovery objectives, exercise report and corrective actions",
+    "fit": "partial",
+    "limitations": "Business continuity and failover decisions require business owners.",
+    "status": "mapped-only",
+    "reference": "https://isomer-user-content.by.gov.sg/36/2cff8d23-0f79-4477-9629-377d3bccbcaf/cyber-trust-v202504.pdf"
+  }
+]
