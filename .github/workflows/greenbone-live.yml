@@ -1,12 +1,5 @@
 name: Greenbone live vulnerability lifecycle
 on:
-  push:
-    branches: [main]
-    paths:
-      - scripts/greenbone_lab.py
-      - scripts/vm_lab.py
-      - modules/vulnerability/**
-      - .github/workflows/greenbone-live.yml
   workflow_dispatch:
 
 permissions:
