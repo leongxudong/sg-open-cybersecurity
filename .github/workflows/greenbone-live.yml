@@ -1,0 +1,54 @@
+name: Greenbone live vulnerability lifecycle
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/greenbone_lab.py
+      - scripts/vm_lab.py
+      - modules/vulnerability/**
+      - .github/workflows/greenbone-live.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  greenbone-defectdojo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check disk and test scan gates
+        run: |
+          df -h /
+          free -h
+          python3 -m unittest discover -s tests -v
+      - name: Prepare pinned Greenbone and DefectDojo
+        run: |
+          python3 scripts/greenbone_lab.py prepare
+          python3 scripts/vm_lab.py dojo-prepare
+      - name: Start isolated Greenbone scanner and FTP target
+        run: python3 scripts/greenbone_lab.py up
+      - name: Start DefectDojo
+        run: python3 scripts/vm_lab.py dojo-up
+      - name: Actual scan, finding import, target remediation, rescan and closure
+        run: |
+          python3 scripts/greenbone_lab.py demo
+          echo 'Live Greenbone synthetic-target scan and DefectDojo lifecycle: PASS' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: greenbone-live-evidence
+          path: .sgcyber/vm-live-evidence.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Stop disposable stacks
+        if: always()
+        run: |
+          if test -f .sgcyber/vm-lab/greenbone-password; then
+            python3 scripts/greenbone_lab.py down || true
+          fi
+          if test -f .sgcyber/vm-lab/dojo.env; then
+            python3 scripts/vm_lab.py dojo-down
+          fi

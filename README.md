@@ -76,3 +76,7 @@ The mapping is original project shorthand, not the full normative requirements. 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for requirements for adding tools and validated implementations. The machine-readable [catalogue](catalog/) is the source data for the initial tables. Run `python3 scripts/validate_catalog.py` to check mapping integrity.
 
 Project code and original documentation are licensed under [Apache-2.0](LICENSE). Third-party software retains its own license; nothing here relicenses upstream tools or official standards.
+
+## Vulnerability management lab
+
+[Greenbone + DefectDojo](modules/vulnerability/README.md): separate real DefectDojo fixture lifecycle and isolated live scanner/remediation workflows. Check the latest workflow results before claiming live validation.

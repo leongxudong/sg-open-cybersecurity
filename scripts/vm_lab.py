@@ -232,9 +232,8 @@ class Dojo:
         require(not response.get("next"), "Unexpected paginated finding set")
         return response.get("results", [])
 
-    def lifecycle(self, before, after, evidence, *, mode):
-        require(matching_results(before) and not matching_results(after),
-                "Expected named VT present before and absent after")
+    def begin(self, before):
+        require(bool(matching_results(before)), "Expected named VT in baseline")
         if not self.token:
             self.connect()
         key = "sgcyber-" + secrets.token_hex(5)
@@ -249,14 +248,20 @@ class Dojo:
         target = [f for f in findings if f.get("vuln_id_from_tool") == OID and f.get("active") is True]
         require(len(target) == 1, "Expected one active imported anonymous FTP finding")
         fid = target[0]["id"]
-        # First repeat the baseline: must retain the same active finding, not create duplicates.
         self.request("reimport-scan/", data={**common, "test": str(test)}, report=before)
         retained = [f for f in self.findings(test) if f.get("vuln_id_from_tool") == OID]
         require(len(retained) == 1 and retained[0]["id"] == fid and retained[0]["active"],
                 "Baseline reimport did not retain exact finding")
+        print("PASS: baseline imported and repeated import retained exact active finding", flush=True)
+        return test, fid
+
+    def finish(self, test, fid, before, after, evidence, *, mode):
+        require(matching_results(before) and not matching_results(after),
+                "Expected named VT present before and absent after")
         # Closing old findings is safe only for a complete comparable scan of this dedicated test.
-        self.request("reimport-scan/", data={**common, "test": str(test),
-            "close_old_findings": "true"}, report=after)
+        common = {"scan_type": PARSER, "minimum_severity": "Info",
+                  "active": "true", "verified": "false", "close_old_findings": "true"}
+        self.request("reimport-scan/", data={**common, "test": str(test)}, report=after)
         closed = self.request(f"findings/{fid}/")
         require(closed.get("active") is False and bool(closed.get("is_mitigated")),
                 "Exact finding was not closed/mitigated on reimport")
@@ -270,6 +275,11 @@ class Dojo:
         evidence.parent.mkdir(parents=True, exist_ok=True)
         evidence.write_text(json.dumps(result, indent=2) + "\n")
         print("PASS: exact finding imported, deduplicated and closed by reimport", flush=True)
+
+    def lifecycle(self, before, after, evidence, *, mode):
+        require(not matching_results(after), "Expected named VT absent after")
+        test, fid = self.begin(before)
+        self.finish(test, fid, before, after, evidence, mode=mode)
 
 
 def main():
