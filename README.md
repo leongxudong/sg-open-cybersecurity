@@ -79,4 +79,4 @@ Project code and original documentation are licensed under [Apache-2.0](LICENSE)
 
 ## Vulnerability management lab
 
-[Greenbone + DefectDojo](modules/vulnerability/README.md): separate real DefectDojo fixture lifecycle and isolated live scanner/remediation workflows. Check the latest workflow results before claiming live validation.
+[Greenbone + DefectDojo](modules/vulnerability/README.md): separate real DefectDojo fixture lifecycle and isolated live scanner/remediation workflows. [DefectDojo fixture lifecycle passed](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50566292648) with 40 unit tests, authenticated API, stable finding identity and closure. [Live Greenbone scan validation](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50566292656) is in progress; fixture data is not scanner evidence.

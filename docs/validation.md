@@ -41,6 +41,22 @@ The next revision checks for an enabled authentication detector before event inj
 
 The authentication detector was already enabled in this run, so the conditional content synchronization fallback was not exercised live. The run establishes one scoped, reproducible synthetic authentication detection; it does not establish broader detection coverage or production operating effectiveness.
 
+## Vulnerability management — DefectDojo fixture passed; live scan pending
+
+[DefectDojo fixture run 50566292648](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50566292648) tested commit `2cb95e7eef8f3a22c48a70f65bd0a6ca510d43a9` on 20 December 2026 (Singapore time).
+
+| Verification | Observed result |
+|---|---|
+| 40 automated unit tests | PASS |
+| Pinned DefectDojo 3.6.100 deployment and authenticated REST API | PASS |
+| OpenVAS Parser v2 import into a new test and exact active finding | PASS |
+| Reimport of identical report preserved one finding with the same ID | PASS |
+| Clean synthetic reimport closed that exact finding as mitigated | PASS |
+| Sanitized fixture evidence artifact | PASS — `defectdojo-fixture-evidence` (30-day retention) |
+| Actual Greenbone scan and comparable remediation rescan | IN PROGRESS — [live run 50566292656](https://github.com/leongxudong/sg-open-cybersecurity/actions/runs/50566292656) |
+
+The parser fixture uses project-generated XML, not a live scan. The separate Greenbone workflow requires the actual scanner to detect anonymous FTP access in the isolated target, import the baseline, deny anonymous access, retest the same target/port and close the corresponding finding. A failed or incomplete scan must not close findings. No vulnerability-scanning success or control compliance is claimed until the live run has actually passed.
+
 ## Control relevance
 
 | Verified scope | Candidate CSA references | What remains unproven |
@@ -49,4 +65,4 @@ The authentication detector was already enabled in this run, so the conditional 
 | Wazuh service health | CT B.16 | Health alone is not monitoring coverage, a response capability, evidence of sustained operation, or a rule detection test |
 | Wazuh classified authentication event and ID-correlated finding (passed) | CT B.16; supports CE A.9 / CT B.21 workflow | Analyst response, incident escalation, real source onboarding, tuning, retention, ongoing monitoring |
 
-All catalogue control rows remain **mapped-only**. The purpose of these tests is to build reproducible evidence of particular technical capabilities, not mark controls as compliant. Next technical milestone: isolated vulnerability management with Greenbone and DefectDojo, from authorized test asset scan to tracked finding and verified remediation.
+All catalogue control rows remain **mapped-only**. The purpose of these tests is to build reproducible evidence of particular technical capabilities, not mark controls as compliant. Vulnerability management is under validation: DefectDojo's fixture lifecycle passed; the Greenbone live scan gate remains pending.
