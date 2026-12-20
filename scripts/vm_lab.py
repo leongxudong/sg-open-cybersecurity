@@ -188,7 +188,11 @@ class Dojo:
                 require(not ports, f"Unexpected published port on {name}")
             require(not service.get("privileged") and service.get("network_mode") != "host",
                     "Unsafe container network or privilege")
-        require(cfg["networks"]["default"].get("internal") is True, "Network must be internal")
+            expected_networks = {"default", "edge"} if name == "nginx" else {"default"}
+            require(set(service.get("networks", {})) == expected_networks,
+                    f"Unexpected networks on {name}")
+        require(cfg["networks"]["default"].get("internal") is True, "Backend network must be internal")
+        require(cfg["networks"]["edge"].get("driver") == "bridge", "Edge must be a dedicated bridge")
 
     def password(self):
         return dict(line.split("=", 1) for line in self.envfile.read_text().splitlines())["DD_ADMIN_PASSWORD"]
@@ -212,10 +216,29 @@ class Dojo:
             raise LabError(f"DefectDojo {endpoint.split('?')[0]} HTTP {exc.code}") from None
 
     def connect(self):
+        last_error = None
+
         def login():
-            response = self.request("api-token-auth/", data={"username": "admin", "password": self.password()}, auth=False)
-            return response.get("token")
-        self.token = wait(login, 600, "DefectDojo authenticated REST API")
+            nonlocal last_error
+            try:
+                response = self.request("api-token-auth/", data={"username": "admin", "password": self.password()}, auth=False)
+                return response.get("token")
+            except (LabError, OSError) as exc:
+                message = str(exc) if isinstance(exc, LabError) else type(exc).__name__
+                if message != last_error:
+                    print("API readiness diagnostic:", message, flush=True)
+                    last_error = message
+                return None
+
+        try:
+            self.token = wait(login, 600, "DefectDojo authenticated REST API")
+        except LabError:
+            # Service names and status only, no environment or application logs.
+            try:
+                print(self.compose("ps", "-a"), flush=True)
+            except LabError:
+                pass
+            raise
 
     def up(self):
         self.check_ports()
